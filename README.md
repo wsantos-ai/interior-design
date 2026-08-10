@@ -2,14 +2,16 @@
 
 Aplicação web de página única que transforma o interior de ambientes com Inteligência Artificial: envie a foto de um cômodo (quarto, cozinha, escritório…), escolha um estilo de design de interiores, informe requisitos adicionais opcionais e veja o **antes e depois** do ambiente redecorado.
 
-A geração de imagem usa o [OpenRouter](https://openrouter.ai) com o modelo **Sourceful: Riverflow V2.5 Pro** (`sourceful/riverflow-v2.5-pro`). Não há persistência: as imagens existem apenas durante a sessão do navegador.
+A geração de imagem usa a [Gemini API do Google AI Studio](https://ai.google.dev/gemini-api/docs/image-generation) (Interactions API) com o modelo **Gemini 3.1 Flash Lite Image** (`gemini-3.1-flash-lite-image`). Não há persistência: as imagens existem apenas durante a sessão do navegador.
 
 ## Pré-requisitos
 
 - Node.js 20+
-- Conta no OpenRouter com créditos e uma [API key](https://openrouter.ai/settings/keys)
+- Conta Google com faturamento habilitado no projeto do Google Cloud vinculado à chave, e uma [API key do AI Studio](https://aistudio.google.com/apikey)
 
-> ⚠️ **Custo**: cada geração é cobrada pelo OpenRouter (modelo pago por token de imagem). Consulte o preço atual na página do modelo.
+> ⚠️ **Custo**: cada geração é cobrada pela Gemini API (modelo pago). Consulte o preço atual na [página do modelo](https://ai.google.dev/gemini-api/docs/image-generation).
+>
+> ⚠️ **Acesso**: a Interactions API é recente e pode exigir que a "Generative Language API" esteja habilitada no projeto do Google Cloud associado à chave, além do faturamento configurado. Um erro `403 permission_denied` ao gerar geralmente indica pendência de configuração da conta/projeto, não um problema no código — verifique no [Google Cloud Console](https://console.cloud.google.com/) e no [AI Studio](https://aistudio.google.com/apikey).
 
 ## Setup
 
@@ -25,7 +27,7 @@ copy .env.example .env    # Windows (cp .env.example .env no Linux/macOS)
 
 ```dotenv
 # .env
-OPENROUTER_API_KEY=sk-or-...
+GEMINI_API_KEY=AIza...
 ```
 
 A chave é usada apenas no servidor (route handler) e nunca chega ao navegador. O `.env` está no `.gitignore` — não o versione.
@@ -53,13 +55,13 @@ npm test    # Vitest: validação, catálogo de estilos, prompt e route handler 
 
 - Next.js 15 (App Router) + React 19 + TypeScript
 - Tailwind CSS 4
-- OpenRouter (`POST /api/v1/chat/completions`, `modalities: ["image"]`)
+- Gemini API (`POST /v1beta/interactions`, header `x-goog-api-key`, `response_format: [{ type: "image" }]`)
 
 ## Documentação da feature
 
 Especificação, plano, contrato da API e guia de validação end-to-end em [`specs/001-ai-interior-redesign/`](specs/001-ai-interior-redesign/) — em particular o [quickstart.md](specs/001-ai-interior-redesign/quickstart.md) com os cenários de validação V1–V5.
 
----
+> Nota: os documentos em `specs/001-ai-interior-redesign/` ainda referenciam o OpenRouter/Riverflow (integração original do projeto, substituída pela Gemini API). O código-fonte e este README refletem a integração atual.
 
 ## Autor
 
