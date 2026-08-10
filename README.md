@@ -58,3 +58,16 @@ npm test    # Vitest: validação, catálogo de estilos, prompt e route handler 
 ## Documentação da feature
 
 Especificação, plano, contrato da API e guia de validação end-to-end em [`specs/001-ai-interior-redesign/`](specs/001-ai-interior-redesign/) — em particular o [quickstart.md](specs/001-ai-interior-redesign/quickstart.md) com os cenários de validação V1–V5.
+
+---
+
+## Autor
+
+<a href="https://github.com/wsantos-ai">
+  <img style="border-radius: 50%;" src="https://avatars.githubusercontent.com/u/179779189?v=4" width="80px;" alt="Wellington Santos"/>
+</a>
+
+**Wellington Santos**
+
+[![LinkedIn](https://img.shields.io/badge/-Wellington--Santos-blue?style=flat-square&logo=Linkedin&logoColor=white)](https://www.linkedin.com/in/wellington-lima-dos-santos-13343143/)
+[![Email](https://img.shields.io/badge/-me@wellington--santos.com-c14438?style=flat-square&logo=Gmail&color=11ab3a&logoColor=white)](mailto:me@wellington-santos.com)
